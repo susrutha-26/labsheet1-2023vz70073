@@ -10,17 +10,18 @@ pipeline {
 
         stage('Test') {
             steps {
-                sh 'python -m pip install --upgrade pip'
-                sh 'pip install pytest'
-                sh 'pytest'
+                bat 'python -m pip install --upgrade pip'
+                bat 'pip install pytest'
+                bat 'pytest'
             }
         }
 
         stage('Package') {
             steps {
-                sh 'pip install wheel'
-                sh 'python setup.py bdist_wheel'
+                bat 'pip install wheel'
+                bat 'python setup.py bdist_wheel'
             }
         }
     }
 }
+
