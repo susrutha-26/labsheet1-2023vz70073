@@ -17,11 +17,12 @@ pipeline {
         }
 
         stage('Package') {
-            steps {
-                bat 'pip install wheel'
-                bat 'python setup.py bdist_wheel'
-            }
-        }
+    steps {
+        bat 'pip install setuptools wheel'
+        bat 'python setup.py bdist_wheel'
+    }
+	}
+
     }
 }
 
